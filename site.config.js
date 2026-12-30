@@ -37,6 +37,7 @@ function galleryPhoto(name, alt, caption, width = 900, height = 1200) {
 export const site = {
   name: "Porky's",
   legalName: "Porky's",
+  url: "https://porkysgasstation.com",
   brand: {
     logo: "/logo-256.png",
     logoWebp: "/logo-256.webp",
@@ -60,6 +61,7 @@ export const site = {
   phone: {
     display: "(409) 767-7020",
     tel: "+14097677020",
+    schema: "+1-409-767-7020",
     status: "confirmed",
     placeholder: "Phone coming soon",
   },
@@ -477,10 +479,12 @@ export const site = {
   },
 
   seo: {
-    title: "Porky's | Gas, Deli & Coffee in Beaumont, TX — Open 24 Hours",
+    title: "Porky's Gas Station Beaumont | 24/7 Mobil Fuel, Deli & Cold Drinks",
     description:
-      "Porky's at 1585 Calder Ave, Beaumont, TX 77701. Open 24 hours for gasoline, diesel, deli food, coffee, frozen drinks, ice, and lottery. Call (409) 767-7020 or get directions.",
+      "Porky's in Beaumont, TX at 1585 Calder Ave is open 24/7 for Mobil fuel, fresh hot food, Red Diamond coffee and tea, cold beverages, international snacks, and monthly promotions.",
     locale: "en_US",
+    canonical: "https://porkysgasstation.com/",
+    ogImage: "/og.jpg",
   },
 };
 

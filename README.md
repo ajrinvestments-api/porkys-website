@@ -10,6 +10,8 @@ Every public fact lives in [`site.config.js`](site.config.js). Change that file,
 
 The page copy, Call button, map links, search tags, and schema.org JSON-LD all read from that file.
 
+Production SEO uses `https://porkysgasstation.com`. The canonical URL, Open Graph tags, Twitter cards, and GasStation JSON-LD are generated at build time. `public/sitemap.xml` lists the homepage, and `public/robots.txt` points crawlers at `https://porkysgasstation.com/sitemap.xml`.
+
 ## Confirmed by the owner
 
 - Hours: open 24 hours, 7 days a week

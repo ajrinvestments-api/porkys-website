@@ -84,14 +84,34 @@ function directionsLinks(site) {
   return { google, apple };
 }
 
+function siteUrl(site) {
+  return String(site.url || "https://porkysgasstation.com").replace(/\/$/, "");
+}
+
+function canonicalUrl(site) {
+  return site.seo?.canonical || `${siteUrl(site)}/`;
+}
+
+function absoluteUrl(site, path) {
+  if (!path) return "";
+  if (/^https?:\/\//i.test(path)) return path;
+  return `${siteUrl(site)}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
+function googleMapsUrl(site) {
+  const query = encodeURIComponent(mapsQuery(site));
+  return `https://www.google.com/maps/search/?api=1&query=${query}`;
+}
+
 function jsonLd(site) {
   const data = {
     "@context": "https://schema.org",
     "@type": ["GasStation", "ConvenienceStore"],
     name: site.name,
+    url: siteUrl(site),
     description: site.seo.description,
-    image: "/logo.png",
-    telephone: phoneReady(site) ? site.phone.tel : undefined,
+    image: absoluteUrl(site, site.seo?.ogImage || site.brand?.logoLarge || "/logo.png"),
+    telephone: phoneReady(site) ? site.phone.schema || site.phone.tel : undefined,
     address: {
       "@type": "PostalAddress",
       streetAddress: site.address.street,
@@ -105,6 +125,8 @@ function jsonLd(site) {
       latitude: site.geo.latitude,
       longitude: site.geo.longitude,
     },
+    hasMap: googleMapsUrl(site),
+    openingHours: `Mo-Su ${site.hours.opens}-${site.hours.closes}`,
     openingHoursSpecification: site.hours.days.map((day) => ({
       "@type": "OpeningHoursSpecification",
       dayOfWeek: day,
@@ -376,13 +398,16 @@ export function renderPage(site = defaultSite, { includeOgImage = false } = {}) 
     .map((line, index) => `<span class="${index === 1 ? "headline-accent" : ""}">${escapeHtml(line)}</span>`)
     .join("");
 
+  const pageUrl = canonicalUrl(site);
+  const ogImage = includeOgImage ? absoluteUrl(site, site.seo?.ogImage || "/og.jpg") : "";
   const ogImageTags = includeOgImage
     ? `
-    <meta property="og:image" content="/og.jpg" />
+    <meta property="og:image" content="${escapeHtml(ogImage)}" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />`
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="${escapeHtml(ogImage)}" />`
     : `
     <meta name="twitter:card" content="summary" />`;
 
@@ -394,13 +419,14 @@ export function renderPage(site = defaultSite, { includeOgImage = false } = {}) 
     <title>${escapeHtml(site.seo.title)}</title>
     <meta name="description" content="${escapeHtml(site.seo.description)}" />
     <meta name="theme-color" content="#06356e" />
-    <link rel="canonical" href="/" />
+    <link rel="canonical" href="${escapeHtml(pageUrl)}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="${escapeHtml(site.name)}" />
     <meta property="og:locale" content="${escapeHtml(site.seo.locale)}" />
-    <meta property="og:title" content="${escapeHtml(site.name)}" />
+    <meta property="og:url" content="${escapeHtml(pageUrl)}" />
+    <meta property="og:title" content="${escapeHtml(site.seo.title)}" />
     <meta property="og:description" content="${escapeHtml(site.seo.description)}" />
-    <meta name="twitter:title" content="${escapeHtml(site.name)}" />
+    <meta name="twitter:title" content="${escapeHtml(site.seo.title)}" />
     <meta name="twitter:description" content="${escapeHtml(site.seo.description)}" />${ogImageTags}
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
