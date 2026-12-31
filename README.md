@@ -108,3 +108,9 @@ npm run preview
 ## Contact section
 
 The contact section is display only. It does not include a form and does not store visitor data.
+
+## Free ice or fountain drink signup
+
+`/signup` lets a customer claim one free bag of ice or one free fountain drink. The coupon shows a 6-character code and a Code 128 barcode. Cashiers redeem codes at `/redeem`, which is not linked from the site navigation. After a successful redeem, the cashier screen shows the matching Passport UPC-A barcode. Those codes live in `site.config.js` as `offers.iceUpc` (`400000090016`, WEB FREE ICE $0.00) and `offers.fountainUpc` (`400000090023`, WEB FREE FOUNTAIN $0.00).
+
+Signup and redeem run as Cloudflare Pages Functions under `/functions`, using the preview D1 binding `OFFERS_DB` and the preview secret `REDEEM_PIN`. Do not add a committed Wrangler file that would override those dashboard bindings.

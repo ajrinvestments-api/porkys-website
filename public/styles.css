@@ -690,6 +690,10 @@ h3 { font-size: 1.45rem; }
     var(--cream);
 }
 
+.offer-cta { margin: 16px 0 0; }
+
+.offer-cta .btn { width: min(100%, 420px); }
+
 .deal-card-soon {
   border: 3px dashed var(--pink);
   box-shadow: none;

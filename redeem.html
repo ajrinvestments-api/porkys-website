@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Redeem coupon | Porky's</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#06356e" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@600;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/offers.css" />
+  </head>
+  <body class="offer-page redeem-page">
+    <main id="main" class="offer-main">
+      <section class="offer-card" id="pin-panel">
+        <p class="eyebrow">Cashier</p>
+        <h1>Redeem coupon</h1>
+        <p class="lede">Enter the store PIN to look up a free ice or fountain drink code.</p>
+        <form id="pin-form">
+          <label>
+            Store PIN
+            <input id="pin-input" name="pin" type="password" inputmode="numeric" autocomplete="off" required />
+          </label>
+          <p class="form-error" id="pin-error" hidden></p>
+          <button class="btn btn-primary" type="submit">Continue</button>
+        </form>
+      </section>
+
+      <section class="offer-card" id="scan-panel" hidden>
+        <p class="eyebrow">Cashier</p>
+        <h1>Scan or type code</h1>
+        <form id="code-form">
+          <label>
+            Coupon code
+            <input
+              id="code-input"
+              name="code"
+              type="text"
+              inputmode="text"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              maxlength="12"
+            />
+          </label>
+          <p class="form-error" id="code-error" hidden></p>
+          <button class="btn btn-secondary" type="submit">Look up</button>
+        </form>
+
+        <div class="redeem-result" id="redeem-result" hidden>
+          <p class="redeem-name" id="redeem-name"></p>
+          <p class="redeem-item" id="redeem-item"></p>
+          <p class="redeem-status" id="redeem-status"></p>
+          <button class="btn redeem-btn" id="redeem-btn" type="button" hidden>REDEEM</button>
+          <div class="redeem-upc" id="redeem-upc" hidden>
+            <p class="redeem-upc-label" id="redeem-upc-label"></p>
+            <svg id="redeem-upc-barcode" role="img" aria-label="Passport UPC barcode"></svg>
+            <p class="redeem-upc-digits" id="redeem-upc-digits"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/redeem.js"></script>
+  </body>
+</html>

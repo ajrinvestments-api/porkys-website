@@ -1,0 +1,214 @@
+.offer-page {
+  padding-bottom: 32px;
+}
+
+.offer-main {
+  width: min(520px, calc(100% - 32px));
+  margin: 24px auto 40px;
+}
+
+.offer-card,
+.coupon {
+  background: var(--paper);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px 18px 24px;
+}
+
+.offer-card h1,
+.coupon h1 {
+  font-family: "Anton", Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+  font-size: clamp(2rem, 9vw, 2.8rem);
+  margin: 0 0 10px;
+}
+
+.offer-card form {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.offer-card label,
+.offer-card legend {
+  display: grid;
+  gap: 6px;
+  font-weight: 800;
+}
+
+.offer-card input[type="text"],
+.offer-card input[type="password"] {
+  width: 100%;
+  min-height: 48px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 1.05rem;
+}
+
+.offer-card fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.choice {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  background: var(--cream);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.choice input {
+  width: 20px;
+  height: 20px;
+}
+
+.consent,
+.coupon-legal,
+.coupon-hint,
+.coupon-kicker,
+.coupon-note {
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.form-error {
+  margin: 0;
+  color: var(--pink-deep);
+  font-weight: 800;
+}
+
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.coupon {
+  text-align: center;
+}
+
+.coupon-logo {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 8px;
+}
+
+.coupon-kicker {
+  margin: 0 0 8px;
+}
+
+.coupon-code {
+  font-family: "Anton", Impact, sans-serif;
+  font-size: clamp(2.6rem, 14vw, 4rem);
+  letter-spacing: 0.18em;
+  margin: 8px 0 4px;
+  color: var(--blue-ink);
+}
+
+.coupon svg {
+  width: min(100%, 340px);
+  height: auto;
+  background: white;
+}
+
+.coupon-hint {
+  margin-top: 14px;
+  color: var(--blue-deep);
+}
+
+.redeem-page .offer-main {
+  width: min(640px, calc(100% - 24px));
+}
+
+.redeem-result {
+  margin-top: 22px;
+  display: grid;
+  gap: 8px;
+}
+
+.redeem-name,
+.redeem-item {
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.4rem;
+}
+
+.redeem-status {
+  margin: 8px 0;
+  font-family: "Anton", Impact, sans-serif;
+  font-size: clamp(1.6rem, 7vw, 2.3rem);
+  line-height: 1.1;
+}
+
+.redeem-status.is-ready { color: #0b7a32; }
+.redeem-status.is-used { color: #c1121f; }
+
+.redeem-btn {
+  min-height: 72px;
+  width: 100%;
+  border: 0;
+  border-radius: 18px;
+  background: #0b7a32;
+  color: white;
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.redeem-btn:disabled {
+  background: #9aa3ad;
+  color: #eef1f4;
+  cursor: not-allowed;
+}
+
+.redeem-upc {
+  margin-top: 8px;
+  padding: 18px 12px 16px;
+  border-radius: 16px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.redeem-upc-label,
+.redeem-upc-digits {
+  margin: 0;
+  font-weight: 800;
+  color: #10203a;
+}
+
+.redeem-upc-label {
+  margin-bottom: 10px;
+  font-size: 1.15rem;
+}
+
+.redeem-upc svg {
+  display: block;
+  width: min(100%, 420px);
+  height: auto;
+  margin: 0 auto;
+  background: #ffffff;
+}
+
+.redeem-upc-digits {
+  margin-top: 8px;
+  font-size: 1.35rem;
+  letter-spacing: 0.16em;
+}
+
+#code-input {
+  font-size: 1.4rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}

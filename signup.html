@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Ice or Fountain Drink | Porky's Beaumont</title>
+    <meta
+      name="description"
+      content="Sign up at Porky's in Beaumont for a free bag of ice or a free fountain drink. One free item per customer."
+    />
+    <meta name="theme-color" content="#06356e" />
+    <link rel="canonical" href="https://porkysgasstation.com/signup" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@600;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/offers.css" />
+  </head>
+  <body class="offer-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="wordmark" href="/" aria-label="Porky's home">
+          <picture>
+            <source srcset="/logo-256.webp" type="image/webp" />
+            <img class="logo" src="/logo-256.png" alt="" width="256" height="256" />
+          </picture>
+          <span>
+            <strong>Porky's</strong>
+            <small>Beaumont, Texas</small>
+          </span>
+        </a>
+      </div>
+    </header>
+
+    <main id="main" class="offer-main">
+      <section class="offer-card" id="signup-panel">
+        <p class="eyebrow">Free item</p>
+        <h1>Get a free bag of ice or fountain drink</h1>
+        <p class="lede">Sign up once, then show your coupon at the register at 1585 Calder Ave.</p>
+
+        <form id="signup-form" novalidate>
+          <label>
+            Name
+            <input name="name" type="text" autocomplete="name" maxlength="80" required />
+          </label>
+          <label>
+            Phone or email
+            <input name="contact" type="text" autocomplete="tel" inputmode="email" maxlength="120" required />
+          </label>
+          <fieldset>
+            <legend>Choose one</legend>
+            <label class="choice">
+              <input type="radio" name="item" value="ice" required />
+              <span>Free bag of ice</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="item" value="fountain" required />
+              <span>Free fountain drink</span>
+            </label>
+          </fieldset>
+          <div class="hp" aria-hidden="true">
+            <label>
+              Company
+              <input name="company" type="text" tabindex="-1" autocomplete="off" />
+            </label>
+          </div>
+          <p class="consent">By signing up you agree to get occasional updates and deals from Porky's. One free item per customer.</p>
+          <p class="form-error" id="signup-error" hidden></p>
+          <button class="btn btn-primary" type="submit">Get my coupon</button>
+        </form>
+      </section>
+
+      <section class="coupon" id="coupon" hidden>
+        <p class="coupon-note" id="coupon-note" hidden></p>
+        <img class="coupon-logo" src="/logo-256.png" alt="Porky's logo: a smiling pig in a cowboy hat and blue overalls" width="256" height="256" />
+        <p class="coupon-kicker">Porky's · 1585 Calder Ave</p>
+        <h1 id="coupon-item">FREE BAG OF ICE</h1>
+        <p class="coupon-code" id="coupon-code"></p>
+        <svg id="coupon-barcode" role="img" aria-label="Coupon barcode"></svg>
+        <p class="coupon-legal">Show this at the register. One per customer. No cash value.</p>
+        <p class="coupon-hint">Save/screenshot this coupon</p>
+      </section>
+    </main>
+    <script type="module" src="/src/signup.js"></script>
+  </body>
+</html>

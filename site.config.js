@@ -478,6 +478,12 @@ export const site = {
     interior: "",
   },
 
+  // Passport UPC-A codes for the free-item web offer.
+  offers: {
+    iceUpc: "400000090016",
+    fountainUpc: "400000090023",
+  },
+
   seo: {
     title: "Porky's Gas Station Beaumont | 24/7 Mobil Fuel, Deli & Cold Drinks",
     description:
