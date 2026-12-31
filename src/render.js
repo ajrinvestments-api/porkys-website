@@ -645,7 +645,7 @@ ${jsonLd(site)}
         <p>${phoneReady(site) ? `<a href="tel:${escapeHtml(site.phone.tel)}">${escapeHtml(phoneLabel)}</a>` : escapeHtml(phoneLabel)}</p>
         <p>${emailReady(site) ? `<a href="mailto:${escapeHtml(site.email.display)}">${escapeHtml(emailLabel)}</a>` : escapeHtml(emailLabel)}</p>
         ${uberEatsNote(site, site.uberEats?.footerNote, "uber-footer-note")}
-        <p class="fine">Owned and run by ${escapeHtml(site.owner.name)}.</p>
+        <p class="fine">Owned and operated by Porky's.</p>
       </div>
     </footer>
 
