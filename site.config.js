@@ -222,6 +222,12 @@ export const site = {
         { name: "Lottery", detail: "Tickets available in the store." },
         { name: "Ice & cold drinks", detail: "Cold drinks and ice for the cooler." },
         { name: "Snacks & grocery basics", detail: "Everyday items for a quick stop." },
+        {
+          name: "Tobacco & Vapes, 21+ only",
+          detail:
+            "Cigarettes, cigars, chewing tobacco, and FDA-authorized vapes. Valid ID required. We card everyone under 30.",
+          badge: "21+",
+        },
       ],
     },
   },

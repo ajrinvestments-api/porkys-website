@@ -545,12 +545,16 @@ ${jsonLd(site)}
           <p class="lede">${escapeHtml(site.offerings.inStore.summary)} ${escapeHtml(site.store.squareFeetLabel)} of convenience-store space.</p>
           <div class="card-grid">
             ${site.offerings.inStore.items
-              .map(
-                (item) => `<article class="card">
+              .map((item) => {
+                const badge = item.badge
+                  ? `<span class="card-badge">${escapeHtml(item.badge)}</span>`
+                  : "";
+                return `<article class="card">
+              ${badge}
               <h3>${escapeHtml(item.name)}</h3>
               <p>${escapeHtml(item.detail)}</p>
-            </article>`,
-              )
+            </article>`;
+              })
               .join("")}
           </div>
         </div>

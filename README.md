@@ -34,6 +34,7 @@ These are shown from public listings or left as placeholders. They are marked in
 | Store photos | placeholder — illustrated graphics until files are added | `photos` |
 | Deli menu items | placeholder — "Menu coming soon" | `offerings.deli.menuItems` |
 | Hot food, breakfast burrito, frozen drinks photos and Red Diamond logo | owner-provided images | `offerings.deli.tiles` |
+| In-Store cards, including Tobacco & Vapes (21+) | text only | `offerings.inStore.items` |
 | International Snacks & Drinks, Cold Beer, Cold Beverages | owner photos and captions | `highlights` |
 | Crystal Geyser Water everyday deal | owner-provided price and photos | `deals.items` |
 | January promotions, good through 2/28/27 | owner promo images and prices | `deals.items` |
