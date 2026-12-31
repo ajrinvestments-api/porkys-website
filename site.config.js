@@ -46,7 +46,7 @@ export const site = {
     alt: "Porky's logo: a smiling pig in a cowboy hat and blue overalls",
   },
   owner: {
-    name: "Jeff Rehman",
+    name: "Porky's",
     status: "confirmed",
   },
   hero: {
