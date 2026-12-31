@@ -478,10 +478,10 @@ export const site = {
     interior: "",
   },
 
-  // Placeholder Passport PLUs for the free-item web offer. Edit when the real PLUs are assigned.
+  // Passport UPC-A codes for the free-item web offer.
   offers: {
-    icePlu: "9001",
-    fountainPlu: "9002",
+    iceUpc: "400000090016",
+    fountainUpc: "400000090023",
   },
 
   seo: {

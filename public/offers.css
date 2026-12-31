@@ -129,7 +129,7 @@
 }
 
 .redeem-page .offer-main {
-  width: min(560px, calc(100% - 24px));
+  width: min(640px, calc(100% - 24px));
 }
 
 .redeem-result {
@@ -167,13 +167,44 @@
   letter-spacing: 0.08em;
 }
 
-.redeem-reminder {
-  margin: 8px 0 0;
-  padding: 12px;
-  border-radius: 14px;
-  background: #e8f7ee;
-  color: #0b7a32;
+.redeem-btn:disabled {
+  background: #9aa3ad;
+  color: #eef1f4;
+  cursor: not-allowed;
+}
+
+.redeem-upc {
+  margin-top: 8px;
+  padding: 18px 12px 16px;
+  border-radius: 16px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.redeem-upc-label,
+.redeem-upc-digits {
+  margin: 0;
   font-weight: 800;
+  color: #10203a;
+}
+
+.redeem-upc-label {
+  margin-bottom: 10px;
+  font-size: 1.15rem;
+}
+
+.redeem-upc svg {
+  display: block;
+  width: min(100%, 420px);
+  height: auto;
+  margin: 0 auto;
+  background: #ffffff;
+}
+
+.redeem-upc-digits {
+  margin-top: 8px;
+  font-size: 1.35rem;
+  letter-spacing: 0.16em;
 }
 
 #code-input {

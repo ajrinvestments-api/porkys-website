@@ -1,3 +1,4 @@
+import JsBarcode from "jsbarcode";
 import { site } from "../site.config.js";
 
 const PIN_KEY = "porkys-redeem-pin";
@@ -14,14 +15,21 @@ const nameEl = document.querySelector("#redeem-name");
 const itemEl = document.querySelector("#redeem-item");
 const statusEl = document.querySelector("#redeem-status");
 const redeemBtn = document.querySelector("#redeem-btn");
-const reminderEl = document.querySelector("#redeem-reminder");
+const upcPanel = document.querySelector("#redeem-upc");
+const upcLabel = document.querySelector("#redeem-upc-label");
+const upcBarcode = document.querySelector("#redeem-upc-barcode");
+const upcDigits = document.querySelector("#redeem-upc-digits");
 
 const ITEMS = {
-  ice: { label: "FREE BAG OF ICE", pluName: "WEB FREE ICE", plu: site.offers?.icePlu || "9001" },
+  ice: {
+    label: "FREE BAG OF ICE",
+    scanLabel: "Scan into Passport: WEB FREE ICE ($0.00)",
+    upc: site.offers?.iceUpc || "400000090016",
+  },
   fountain: {
     label: "FREE FOUNTAIN DRINK",
-    pluName: "WEB FREE FOUNTAIN",
-    plu: site.offers?.fountainPlu || "9002",
+    scanLabel: "Scan into Passport: WEB FREE FOUNTAIN ($0.00)",
+    upc: site.offers?.fountainUpc || "400000090023",
   },
 };
 
@@ -58,34 +66,58 @@ async function postJson(url, body) {
   return { response, data };
 }
 
-function reminderText(item) {
+function hideUpc() {
+  upcPanel.hidden = true;
+  upcLabel.textContent = "";
+  upcDigits.textContent = "";
+  upcBarcode.innerHTML = "";
+}
+
+function showUpc(item) {
   const info = ITEMS[item] || ITEMS.ice;
-  return `Ring up PLU ${info.plu} for ${info.pluName} ($0.00) on Passport`;
+  upcPanel.hidden = false;
+  upcLabel.textContent = info.scanLabel;
+  upcDigits.textContent = info.upc;
+  JsBarcode(upcBarcode, info.upc, {
+    format: "UPC",
+    displayValue: false,
+    width: 3.2,
+    height: 140,
+    margin: 24,
+    background: "#ffffff",
+    lineColor: "#000000",
+  });
+  upcBarcode.setAttribute("aria-label", `UPC-A barcode ${info.upc}`);
+}
+
+function setRedeemButton({ visible, enabled }) {
+  redeemBtn.hidden = !visible;
+  redeemBtn.disabled = !enabled;
 }
 
 function renderLookup(data) {
   result.hidden = false;
   nameEl.textContent = data.firstName || "";
   itemEl.textContent = ITEMS[data.item]?.label || data.item || "";
-  reminderEl.hidden = true;
-  reminderEl.textContent = "";
-  redeemBtn.hidden = true;
+  hideUpc();
   statusEl.className = "redeem-status";
 
   if (data.status === "redeemed") {
     statusEl.classList.add("is-used");
     statusEl.textContent = `ALREADY REDEEMED on ${data.redeemedAtCentral || data.redeemedAt || ""}`;
+    setRedeemButton({ visible: false, enabled: false });
     return;
   }
 
   statusEl.classList.add("is-ready");
   statusEl.textContent = "Ready to redeem";
-  redeemBtn.hidden = false;
+  setRedeemButton({ visible: true, enabled: true });
 }
 
 async function lookupCode(code) {
   showCodeError("");
   result.hidden = true;
+  hideUpc();
   const pin = storedPin();
   const { response, data } = await postJson("/api/lookup", { pin, code });
   if (response.status === 401) {
@@ -144,7 +176,7 @@ codeForm?.addEventListener("submit", async (event) => {
 });
 
 redeemBtn?.addEventListener("click", async () => {
-  if (!currentCode) return;
+  if (!currentCode || redeemBtn.disabled) return;
   redeemBtn.disabled = true;
   try {
     const { response, data } = await postJson("/api/redeem", {
@@ -161,26 +193,28 @@ redeemBtn?.addEventListener("click", async () => {
     if (response.status === 404 || data.status === "missing") {
       showCodeError("Code not found");
       result.hidden = true;
+      hideUpc();
       return;
     }
     result.hidden = false;
     nameEl.textContent = data.firstName || nameEl.textContent;
     itemEl.textContent = ITEMS[data.item]?.label || itemEl.textContent;
-    redeemBtn.hidden = true;
     if (data.justRedeemed) {
       statusEl.className = "redeem-status is-ready";
       statusEl.textContent = "Redeemed";
-      reminderEl.hidden = false;
-      reminderEl.textContent = reminderText(data.item);
+      setRedeemButton({ visible: true, enabled: false });
+      showUpc(data.item);
     } else {
       statusEl.className = "redeem-status is-used";
       statusEl.textContent =
         data.error || `ALREADY REDEEMED on ${data.redeemedAtCentral || data.redeemedAt || ""}`;
+      hideUpc();
+      setRedeemButton({ visible: false, enabled: false });
     }
   } catch {
     showCodeError("Could not redeem that code. Try again.");
+    setRedeemButton({ visible: true, enabled: true });
   } finally {
-    redeemBtn.disabled = false;
     codeInput.focus();
   }
 });
