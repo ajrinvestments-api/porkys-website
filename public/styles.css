@@ -550,6 +550,19 @@ h3 { font-size: 1.45rem; }
 .card h3 { color: var(--blue); }
 .card p { margin: 0; }
 
+.card-badge {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 4px 10px;
+  border: 2px solid var(--blue);
+  border-radius: 999px;
+  background: white;
+  color: var(--blue-deep);
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+}
+
 .promo {
   background: linear-gradient(90deg, var(--pink), #ff8a4c 55%, var(--tan));
   color: var(--blue-ink);
