@@ -375,6 +375,7 @@ function dealsSection(site) {
     <div class="wrap">
       <p class="eyebrow">Monthly promotions</p>
       <h2>${escapeHtml(site.deals?.title || "Monthly Promotions")}</h2>
+      <p class="offer-cta"><a class="btn btn-primary" href="/signup">Get a free bag of ice or fountain drink — sign up</a></p>
       ${everydayCards}
       ${monthlyCards}
       ${monthlyNote}

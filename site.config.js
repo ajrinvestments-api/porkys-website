@@ -478,6 +478,12 @@ export const site = {
     interior: "",
   },
 
+  // Placeholder Passport PLUs for the free-item web offer. Edit when the real PLUs are assigned.
+  offers: {
+    icePlu: "9001",
+    fountainPlu: "9002",
+  },
+
   seo: {
     title: "Porky's Gas Station Beaumont | 24/7 Mobil Fuel, Deli & Cold Drinks",
     description:
